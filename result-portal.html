@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balagi S&T College, Bida — Result Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#152238;
+    --navy-2:#1c2f4d;
+    --gold:#c69a2e;
+    --gold-soft:#e5c877;
+    --paper:#f6f2e7;
+    --paper-2:#efe8d6;
+    --ink:#26241d;
+    --ink-soft:#5b5748;
+    --line:#d8cfb4;
+    --green:#3f6a53;
+    --red:#a5402e;
+    --shadow: 0 10px 30px -12px rgba(21,34,56,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(21,34,56,0.05) 1px, transparent 0);
+    background-size: 22px 22px;
+    pointer-events:none;
+    z-index:0;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  #app{position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column;}
+  a{color:inherit;}
+  button{font-family:inherit; cursor:pointer;}
+
+  /* ---------- Top ribbon ---------- */
+  .ribbon{
+    background:linear-gradient(180deg,var(--navy),var(--navy-2));
+    color:var(--paper);
+    padding:14px 20px;
+    display:flex; align-items:center; gap:14px;
+    box-shadow:var(--shadow);
+    position:sticky; top:0; z-index:20;
+  }
+  .crest{
+    width:42px; height:42px; border-radius:50%;
+    border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; font-size:13px;
+    color:var(--gold-soft);
+    flex-shrink:0;
+    background:radial-gradient(circle at 30% 30%, rgba(198,154,46,0.25), transparent 70%);
+  }
+  .ribbon-title{line-height:1.15;}
+  .ribbon-title .name{font-size:15.5px; font-weight:600; letter-spacing:.2px;}
+  .ribbon-title .sub{font-size:11px; color:var(--gold-soft); text-transform:uppercase; letter-spacing:1.4px; margin-top:2px;}
+  .ribbon-nav{margin-left:auto; display:flex; gap:8px; align-items:center;}
+  .ribbon-btn{
+    background:transparent; border:1px solid rgba(230,215,169,0.35);
+    color:var(--paper); padding:7px 13px; border-radius:5px; font-size:12.5px;
+    font-weight:500;
+  }
+  .ribbon-btn:hover{background:rgba(230,215,169,0.12);}
+
+  main{flex:1; display:flex; flex-direction:column;}
+  .wrap{max-width:920px; margin:0 auto; padding:34px 20px 60px; width:100%;}
+
+  /* ---------- Landing ---------- */
+  .hero{
+    text-align:center; padding:46px 20px 10px;
+  }
+  .hero .eyebrow{
+    text-transform:uppercase; letter-spacing:3px; font-size:11.5px; color:var(--ink-soft);
+    margin-bottom:14px; font-weight:600;
+  }
+  .hero h1{font-size:clamp(28px,5vw,42px); font-weight:600; margin:0 0 10px; line-height:1.15;}
+  .hero p.lead{color:var(--ink-soft); max-width:520px; margin:0 auto 34px; font-size:15px; line-height:1.6;}
+
+  .gatehall{
+    display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:640px; margin:0 auto 42px;
+  }
+  @media (max-width:560px){.gatehall{grid-template-columns:1fr;}}
+  .gate-card{
+    background:var(--navy); color:var(--paper); border-radius:10px; padding:26px 22px;
+    text-align:left; box-shadow:var(--shadow); border:1px solid rgba(198,154,46,0.25);
+    transition:transform .15s ease;
+  }
+  .gate-card:hover{transform:translateY(-2px);}
+  .gate-card .tag{color:var(--gold-soft); font-size:11px; text-transform:uppercase; letter-spacing:1.6px; font-weight:600;}
+  .gate-card h3{margin:8px 0 8px; font-size:20px;}
+  .gate-card p{font-size:13px; color:#cfd6e2; margin:0 0 18px; line-height:1.5;}
+  .gate-card button{
+    background:var(--gold); color:var(--navy); border:none; padding:10px 16px;
+    border-radius:6px; font-weight:700; font-size:13px; width:100%;
+  }
+  .gate-card button:hover{background:var(--gold-soft);}
+
+  .dept-row{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; max-width:760px; margin:0 auto;}
+  @media (max-width:640px){.dept-row{grid-template-columns:1fr;}}
+  .dept-chip{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:8px; padding:16px;
+    text-align:center;
+  }
+  .dept-chip .num{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--gold); display:block; margin-bottom:6px;}
+  .dept-chip .dname{font-weight:600; font-size:14.5px;}
+  .dept-chip .dcourses{font-size:11.5px; color:var(--ink-soft); margin-top:6px; line-height:1.5;}
+
+  /* ---------- Card / panel shell ---------- */
+  .panel{
+    background:#fff; border:1px solid var(--line); border-radius:10px;
+    padding:26px; box-shadow:var(--shadow); margin-bottom:20px;
+  }
+  .panel-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:18px; flex-wrap:wrap;}
+  .panel-head h2{font-size:20px; margin:0; font-weight:600;}
+  .back-link{font-size:12.5px; color:var(--ink-soft); text-decoration:none; display:inline-flex; align-items:center; gap:6px; margin-bottom:16px; cursor:pointer; border:none; background:none; padding:0;}
+  .back-link:hover{color:var(--navy);}
+
+  label{display:block; font-size:12px; font-weight:600; color:var(--ink-soft); margin-bottom:5px; text-transform:uppercase; letter-spacing:.5px;}
+  input[type=text],input[type=password],input[type=number],select{
+    width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:6px;
+    font-size:14px; font-family:inherit; background:var(--paper); color:var(--ink);
+  }
+  input:focus,select:focus{outline:2px solid var(--gold); outline-offset:1px; border-color:var(--gold);}
+  .field{margin-bottom:14px;}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:520px){.field-row{grid-template-columns:1fr;}}
+
+  .btn{
+    display:inline-block; padding:10px 18px; border-radius:6px; border:none; font-weight:600; font-size:13.5px;
+  }
+  .btn-primary{background:var(--navy); color:var(--paper);}
+  .btn-primary:hover{background:var(--navy-2);}
+  .btn-gold{background:var(--gold); color:var(--navy);}
+  .btn-gold:hover{background:var(--gold-soft);}
+  .btn-ghost{background:transparent; color:var(--navy); border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--navy);}
+  .btn-danger{background:transparent; color:var(--red); border:1px solid rgba(165,64,46,0.35); padding:6px 10px; font-size:12px;}
+  .btn-danger:hover{background:rgba(165,64,46,0.08);}
+  .btn-sm{padding:6px 12px; font-size:12px;}
+
+  .msg{padding:10px 14px; border-radius:6px; font-size:13px; margin-bottom:14px;}
+  .msg-err{background:#fbeae6; color:var(--red); border:1px solid rgba(165,64,46,0.25);}
+  .msg-ok{background:#e9f2ec; color:var(--green); border:1px solid rgba(63,106,83,0.25);}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex; gap:6px; margin-bottom:20px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:0;}
+  .tab-btn{
+    background:none; border:none; padding:10px 14px; font-size:13px; font-weight:600; color:var(--ink-soft);
+    border-bottom:2px solid transparent; margin-bottom:-1px;
+  }
+  .tab-btn.active{color:var(--navy); border-bottom-color:var(--gold);}
+
+  table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  th{text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--ink-soft); padding:9px 10px; border-bottom:1px solid var(--line);}
+  td{padding:10px; border-bottom:1px solid var(--paper-2); vertical-align:middle;}
+  tr:last-child td{border-bottom:none;}
+  .table-wrap{overflow-x:auto;}
+  .empty-note{color:var(--ink-soft); font-size:13px; padding:18px 4px; text-align:center; border:1px dashed var(--line); border-radius:8px;}
+
+  .pill{display:inline-block; font-size:10.5px; padding:2px 8px; border-radius:20px; font-weight:600;}
+  .pill-comp{background:#e4ecf5; color:#2a4a72;}
+  .pill-elec{background:#f6e9c9; color:#7a5a13;}
+  .pill-sci{background:#e2efe1; color:#2f6b32;}
+  .practical-tag{font-size:10px; color:var(--gold); border:1px solid var(--gold); border-radius:4px; padding:1px 5px; margin-left:6px;}
+
+  /* ---------- Result slip ---------- */
+  .slip{
+    background:#fff; border:1px solid var(--line); border-radius:4px; padding:0; position:relative;
+    overflow:hidden;
+  }
+  .slip-watermark{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-size:120px; font-weight:700; color:rgba(21,34,56,0.035);
+    transform:rotate(-18deg); pointer-events:none; white-space:nowrap; z-index:0;
+  }
+  .slip-inner{position:relative; z-index:1; padding:28px 26px;}
+  .slip-head{display:flex; align-items:center; gap:14px; border-bottom:2px solid var(--navy); padding-bottom:16px; margin-bottom:18px;}
+  .slip-seal{
+    width:58px; height:58px; border-radius:50%; border:2.5px solid var(--gold);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    font-family:'Fraunces',serif; font-weight:700; color:var(--navy); font-size:14px;
+    background:radial-gradient(circle at 35% 30%, #fbf3df, #f1e2b8);
+  }
+  .slip-head h2{margin:0; font-size:19px;}
+  .slip-head .addr{font-size:11.5px; color:var(--ink-soft); margin-top:2px;}
+  .slip-head .doctitle{font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700; margin-top:6px;}
+  .slip-meta{display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; font-size:13px; margin-bottom:18px;}
+  .slip-meta div span.k{color:var(--ink-soft); font-size:11px; display:block; text-transform:uppercase; letter-spacing:.4px;}
+  .slip-meta div span.v{font-weight:600;}
+  .slip table th{background:var(--paper-2);}
+  .grade-A{color:var(--green); font-weight:700;}
+  .grade-B{color:#2a6b3f; font-weight:700;}
+  .grade-C{color:#8a7a1a; font-weight:700;}
+  .grade-D{color:#a06a1a; font-weight:700;}
+  .grade-E{color:#a05a1a; font-weight:700;}
+  .grade-F{color:var(--red); font-weight:700;}
+  .slip-summary{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:18px 0; text-align:center;
+  }
+  @media (max-width:560px){.slip-summary{grid-template-columns:1fr 1fr;}}
+  .slip-summary .box{background:var(--paper-2); border-radius:6px; padding:12px 8px;}
+  .slip-summary .box .k{font-size:10.5px; text-transform:uppercase; color:var(--ink-soft); letter-spacing:.5px;}
+  .slip-summary .box .v{font-family:'Fraunces',serif; font-size:20px; font-weight:600; margin-top:4px;}
+  .slip-foot{display:flex; justify-content:space-between; align-items:flex-end; margin-top:26px; font-size:11.5px; color:var(--ink-soft);}
+  .signline{border-top:1px solid var(--ink-soft); width:150px; padding-top:4px; text-align:center;}
+
+  @media print{
+    .ribbon,.no-print{display:none !important;}
+    body{background:#fff;}
+    .wrap{padding:0;}
+    .panel{box-shadow:none; border:none;}
+  }
+
+  .course-input-row{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--paper-2);}
+  .course-input-row .cname{flex:1; font-size:13.5px;}
+  .course-input-row input{width:76px;}
+  .hint{font-size:11.5px; color:var(--ink-soft); margin-top:4px;}
+  footer.foot{text-align:center; font-size:11.5px; color:var(--ink-soft); padding:22px 10px 30px;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ============================================================
+   Balagi Science & Technical College, Bida — Result Portal
+   ============================================================ */
+
+const COLLEGE_NAME = "Balagi Science and Technical College, Bida";
+const COLLEGE_ADDR = "Bida, Niger State";
+
+const DEFAULT_DB = {
+  meta:{
+    levels:["TC1","TC2","TC3"],
+    departments:["Computer","Electrical","Science"],
+    terms:["1st Term","2nd Term","3rd Term"]
+  },
+  courses:{
+    Computer:[
+      {id:"eng",name:"English Language",practical:false},
+      {id:"mat",name:"Mathematics",practical:false},
+      {id:"phy",name:"Physics",practical:false},
+      {id:"che",name:"Chemistry",practical:false},
+      {id:"bio",name:"Biology",practical:false},
+      {id:"cit",name:"Citizenship Education",practical:false},
+      {id:"eco",name:"Economics",practical:false},
+      {id:"pco",name:"P.C.O",practical:true},
+      {id:"icb",name:"I.C.B.E",practical:true},
+      {id:"sa",name:"S.A",practical:true}
+    ],
+    Electrical:[
+      {id:"eng",name:"English Language",practical:false},
+      {id:"mat",name:"Mathematics",practical:false},
+      {id:"phy",name:"Physics",practical:false},
+      {id:"che",name:"Chemistry",practical:false},
+      {id:"bio",name:"Biology",practical:false},
+      {id:"cit",name:"Citizenship Education",practical:false},
+      {id:"eco",name:"Economics",practical:false},
+      {id:"cst",name:"Computer Studies",practical:false},
+      {id:"dii",name:"D.I.I",practical:true},
+      {id:"cbj",name:"C.B.J",practical:true}
+    ],
+    Science:[
+      {id:"eng",name:"English Language",practical:false},
+      {id:"mat",name:"Mathematics",practical:false},
+      {id:"phy",name:"Physics",practical:false},
+      {id:"che",name:"Chemistry",practical:false},
+      {id:"bio",name:"Biology",practical:false},
+      {id:"cit",name:"Citizenship Education",practical:false},
+      {id:"eco",name:"Economics",practical:false},
+      {id:"agr",name:"Agricultural Science",practical:false},
+      {id:"geo",name:"Geography",practical:false},
+      {id:"cst",name:"Computer Studies",practical:false}
+    ]
+  },
+  students:[],
+  results:[],
+  admin:{passcode:"admin123"}
+};
+
+let DB = null;
+let DB_LOADED = false;
+let view = {screen:"home"}; // screen router state
+let flash = null; // {type,text}
+
+/* ---------------- storage ---------------- */
+async function loadDB(){
+  try{
+    const r = await window.storage.get('school-db', true);
+    DB = r ? JSON.parse(r.value) : JSON.parse(JSON.stringify(DEFAULT_DB));
+  }catch(e){
+    DB = JSON.parse(JSON.stringify(DEFAULT_DB));
+  }
+  DB_LOADED = true;
+}
+async function saveDB(){
+  try{
+    await window.storage.set('school-db', JSON.stringify(DB), true);
+  }catch(e){
+    flash = {type:'err', text:'Could not save — please try again.'};
+  }
+}
+function uid(prefix){ return prefix + '_' + Math.random().toString(36).slice(2,9); }
+
+/* ---------------- grading ---------------- */
+function gradeFor(total){
+  if(total>=70) return {letter:'A', remark:'Excellent'};
+  if(total>=60) return {letter:'B', remark:'Very Good'};
+  if(total>=50) return {letter:'C', remark:'Good'};
+  if(total>=45) return {letter:'D', remark:'Pass'};
+  if(total>=40) return {letter:'E', remark:'Weak Pass'};
+  return {letter:'F', remark:'Fail'};
+}
+
+function computeResultRow(student, result){
+  const courses = DB.courses[student.department] || [];
+  const rows = courses.map(c=>{
+    const sc = (result.scores && result.scores[c.id]) || {};
+    let total;
+    if(c.practical){
+      const t = Number(sc.theory)||0, p = Number(sc.practical)||0;
+      total = t+p;
+    } else {
+      total = Number(sc.score)||0;
+    }
+    const g = gradeFor(total);
+    return {course:c, sc, total, grade:g};
+  });
+  const grandTotal = rows.reduce((s,r)=>s+r.total,0);
+  const avg = rows.length ? (grandTotal/rows.length) : 0;
+  const overall = gradeFor(avg);
+  return {rows, grandTotal, avg, overall};
+}
+
+function computePosition(student, result){
+  // rank among students in same department+level+term+session
+  const peers = DB.students.filter(s=>s.department===student.department && s.level===student.level);
+  const scored = peers.map(s=>{
+    const res = DB.results.find(r=>r.studentId===s.id && r.term===result.term && r.session===result.session);
+    if(!res) return null;
+    const {avg} = computeResultRow(s,res);
+    return {id:s.id, avg};
+  }).filter(Boolean);
+  scored.sort((a,b)=>b.avg-a.avg);
+  const idx = scored.findIndex(x=>x.id===student.id);
+  if(idx<0) return {pos:null,total:scored.length};
+  return {pos:idx+1, total:scored.length};
+}
+
+function ordinal(n){
+  if(!n) return '—';
+  const s=["th","st","nd","rd"], v=n%100;
+  return n+(s[(v-20)%10]||s[v]||s[0]);
+}
+
+/* ---------------- render helpers ---------------- */
+function el(html){
+  const t = document.createElement('template');
+  t.innerHTML = html.trim();
+  return t.content.firstElementChild;
+}
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function deptPill(dept){
+  const cls = dept==='Computer'?'pill-comp':dept==='Electrical'?'pill-elec':'pill-sci';
+  return `<span class="pill ${cls}">${esc(dept)}</span>`;
+}
+
+/* ---------------- render root ---------------- */
+function render(){
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+  app.appendChild(Ribbon());
+  const main = document.createElement('main');
+  main.appendChild(Body());
+  app.appendChild(main);
+  const foot = el(`<footer class="foot">${esc(COLLEGE_NAME)} · Result Portal · for internal school use</footer>`);
+  app.appendChild(foot);
+}
+
+function Ribbon(){
+  const r = el(`
+    <div class="ribbon">
+      <div class="crest">BS</div>
+      <div class="ribbon-title">
+        <div class="name">${esc(COLLEGE_NAME)}</div>
+        <div class="sub">Result Portal</div>
+      </div>
+      <div class="ribbon-nav"></div>
+    </div>
+  `);
+  const nav = r.querySelector('.ribbon-nav');
+  if(view.screen!=='home'){
+    const homeBtn = el(`<button class="ribbon-btn">Home</button>`);
+    homeBtn.onclick = ()=>{ view={screen:'home'}; flash=null; render(); };
+    nav.appendChild(homeBtn);
+  }
+  if(view.screen && view.screen.startsWith('admin') && view.screen!=='adminLogin'){
+    const logout = el(`<button class="ribbon-btn">Log out</button>`);
+    logout.onclick = ()=>{ view={screen:'home'}; flash=null; render(); };
+    nav.appendChild(logout);
+  }
+  return r;
+}
+
+function Body(){
+  const wrap = el(`<div class="wrap"></div>`);
+  if(!DB_LOADED){
+    wrap.appendChild(el(`<div class="empty-note">Loading portal…</div>`));
+    return wrap;
+  }
+  let content;
+  switch(view.screen){
+    case 'home': content = ScreenHome(); break;
+    case 'studentCheck': content = ScreenStudentCheck(); break;
+    case 'studentSlip': content = ScreenStudentSlip(); break;
+    case 'adminLogin': content = ScreenAdminLogin(); break;
+    case 'adminDash': content = ScreenAdminDash(); break;
+    default: content = ScreenHome();
+  }
+  wrap.appendChild(content);
+  return wrap;
+}
+
+function FlashBox(){
+  if(!flash) return el(`<div></div>`);
+  const box = el(`<div class="msg ${flash.type==='err'?'msg-err':'msg-ok'}">${esc(flash.text)}</div>`);
+  return box;
+}
+
+/* ---------------- HOME ---------------- */
+function ScreenHome(){
+  const c = el(`<div></div>`);
+  c.appendChild(el(`
+    <div class="hero">
+      <div class="eyebrow">Bida · Niger State</div>
+      <h1>Check results, without the queue.</h1>
+      <p class="lead">Every student's term result, in one place — searchable by registration number, issued the way it always has been: signed, sealed, and correct.</p>
+    </div>
+  `));
+  const hall = el(`<div class="gatehall"></div>`);
+  const studentCard = el(`
+    <div class="gate-card">
+      <div class="tag">Students</div>
+      <h3>Check my result</h3>
+      <p>Enter your registration number to view and print your term result slip.</p>
+      <button>Check result</button>
+    </div>
+  `);
+  studentCard.querySelector('button').onclick = ()=>{ view={screen:'studentCheck'}; flash=null; render(); };
+  const adminCard = el(`
+    <div class="gate-card">
+      <div class="tag">Staff</div>
+      <h3>Admin portal</h3>
+      <p>Manage students, courses and scores for all three departments.</p>
+      <button>Staff login</button>
+    </div>
+  `);
+  adminCard.querySelector('button').onclick = ()=>{ view={screen:'adminLogin'}; flash=null; render(); };
+  hall.appendChild(studentCard); hall.appendChild(adminCard);
+  c.appendChild(hall);
+
+  const deptRow = el(`<div class="dept-row"></div>`);
+  Object.keys(DB.courses).forEach((d,i)=>{
+    const list = DB.courses[d].map(x=>x.name).slice(0,4).join(', ') + (DB.courses[d].length>4?', …':'');
+    deptRow.appendChild(el(`
+      <div class="dept-chip">
+        <span class="num">0${i+1}</span>
+        <div class="dname">${esc(d)} Department</div>
+        <div class="dcourses">${esc(list)}</div>
+      </div>
+    `));
+  });
+  c.appendChild(deptRow);
+  return c;
+}
+
+/* ---------------- STUDENT CHECK ---------------- */
+function ScreenStudentCheck(){
+  const c = el(`<div></div>`);
+  const back = el(`<button class="back-link">&larr; Back to home</button>`);
+  back.onclick = ()=>{ view={screen:'home'}; render(); };
+  c.appendChild(back);
+
+  const panel = el(`
+    <div class="panel">
+      <div class="panel-head"><h2>Check your result</h2></div>
+    </div>
+  `);
+  panel.appendChild(FlashBox());
+
+  const regField = el(`
+    <div class="field">
+      <label>Registration Number</label>
+      <input type="text" id="regNoInput" placeholder="e.g. BSTC/CMP/24/001">
+    </div>
+  `);
+  panel.appendChild(regField);
+
+  const row = el(`<div class="field-row"></div>`);
+  const sessionField = el(`
+    <div class="field">
+      <label>Session</label>
+      <input type="text" id="sessionInput" placeholder="e.g. 2025/2026">
+    </div>
+  `);
+  const termField = el(`
+    <div class="field">
+      <label>Term</label>
+      <select id="termInput">
+        ${DB.meta.terms.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}
+      </select>
+    </div>
+  `);
+  row.appendChild(sessionField); row.appendChild(termField);
+  panel.appendChild(row);
+
+  const btn = el(`<button class="btn btn-primary">View result</button>`);
+  btn.onclick = ()=>{
+    const regNo = document.getElementById('regNoInput').value.trim();
+    const session = document.getElementById('sessionInput').value.trim();
+    const term = document.getElementById('termInput').value;
+    if(!regNo || !session){
+      flash = {type:'err', text:'Please enter both registration number and session.'};
+      render(); return;
+    }
+    const student = DB.students.find(s=>s.regNo.toLowerCase()===regNo.toLowerCase());
+    if(!student){
+      flash = {type:'err', text:'No student found with that registration number.'};
+      render(); return;
+    }
+    const result = DB.results.find(r=>r.studentId===student.id && r.session===session && r.term===term);
+    if(!result){
+      flash = {type:'err', text:`No ${term} result found for session ${session}. Check the details and try again.`};
+      render(); return;
+    }
+    flash = null;
+    view = {screen:'studentSlip', studentId:student.id, session, term};
+    render();
+  };
+  panel.appendChild(btn);
+  c.appendChild(panel);
+  return c;
+}
+
+/* ---------------- STUDENT SLIP ---------------- */
+function ScreenStudentSlip(){
+  const c = el(`<div></div>`);
+  const back = el(`<button class="back-link no-print">&larr; Check another result</button>`);
+  back.onclick = ()=>{ view={screen:'studentCheck'}; render(); };
+  c.appendChild(back);
+
+  const student = DB.students.find(s=>s.id===view.studentId);
+  const result = DB.results.find(r=>r.studentId===view.studentId && r.session===view.session && r.term===view.term);
+  if(!student || !result){
+    c.appendChild(el(`<div class="empty-note">Result not found.</div>`));
+    return c;
+  }
+  const {rows, grandTotal, avg, overall} = computeResultRow(student, result);
+  const {pos, total} = computePosition(student, result);
+
+  const slip = el(`
+    <div class="slip">
+      <div class="slip-watermark">BSTC</div>
+      <div class="slip-inner">
+        <div class="slip-head">
+          <div class="slip-seal">BS<br>TC</div>
+          <div>
+            <h2>${esc(COLLEGE_NAME)}</h2>
+            <div class="addr">${esc(COLLEGE_ADDR)}</div>
+            <div class="doctitle">Term Result Slip</div>
+          </div>
+        </div>
+        <div class="slip-meta">
+          <div><span class="k">Name</span><span class="v">${esc(student.name)}</span></div>
+          <div><span class="k">Registration No.</span><span class="v mono">${esc(student.regNo)}</span></div>
+          <div><span class="k">Department</span><span class="v">${esc(student.department)}</span></div>
+          <div><span class="k">Level</span><span class="v">${esc(student.level)}</span></div>
+          <div><span class="k">Session</span><span class="v">${esc(result.session)}</span></div>
+          <div><span class="k">Term</span><span class="v">${esc(result.term)}</span></div>
+        </div>
+        <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Course</th><th>Theory</th><th>Practical</th><th>Total</th><th>Grade</th><th>Remark</th>
+          </tr></thead>
+          <tbody>
+            ${rows.map(r=>`
+              <tr>
+                <td>${esc(r.course.name)}${r.course.practical?'<span class="practical-tag">PR</span>':''}</td>
+                <td class="mono">${r.course.practical ? (r.sc.theory ?? '—') : '—'}</td>
+                <td class="mono">${r.course.practical ? (r.sc.practical ?? '—') : '—'}</td>
+                <td class="mono">${r.course.practical ? r.total : (r.sc.score ?? '—')}</td>
+                <td class="grade-${r.grade.letter}">${r.grade.letter}</td>
+                <td>${esc(r.grade.remark)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        </div>
+        <div class="slip-summary">
+          <div class="box"><div class="k">Total Score</div><div class="v">${grandTotal}</div></div>
+          <div class="box"><div class="k">Average</div><div class="v">${avg.toFixed(1)}%</div></div>
+          <div class="box"><div class="k">Overall Grade</div><div class="v grade-${overall.letter}">${overall.letter}</div></div>
+          <div class="box"><div class="k">Class Position</div><div class="v">${pos?ordinal(pos):'—'}${total?` / ${total}`:''}</div></div>
+        </div>
+        <div class="slip-foot">
+          <div>Issued via school result portal.</div>
+          <div class="signline">Principal's Signature</div>
+        </div>
+      </div>
+    </div>
+  `);
+  c.appendChild(slip);
+
+  const printBtn = el(`<button class="btn btn-gold no-print" style="margin-top:16px;">Print / Save as PDF</button>`);
+  printBtn.onclick = ()=>window.print();
+  c.appendChild(printBtn);
+  return c;
+}
+
+/* ---------------- ADMIN LOGIN ---------------- */
+function ScreenAdminLogin(){
+  const c = el(`<div></div>`);
+  const back = el(`<button class="back-link">&larr; Back to home</button>`);
+  back.onclick = ()=>{ view={screen:'home'}; render(); };
+  c.appendChild(back);
+
+  const panel = el(`
+    <div class="panel" style="max-width:400px;">
+      <div class="panel-head"><h2>Staff login</h2></div>
+    </div>
+  `);
+  panel.appendChild(FlashBox());
+  const field = el(`
+    <div class="field">
+      <label>Passcode</label>
+      <input type="password" id="passInput" placeholder="Enter passcode">
+      <div class="hint">Default passcode is <strong>admin123</strong> — change it from Settings after logging in.</div>
+    </div>
+  `);
+  panel.appendChild(field);
+  const btn = el(`<button class="btn btn-primary">Log in</button>`);
+  btn.onclick = ()=>{
+    const val = document.getElementById('passInput').value;
+    if(val === DB.admin.passcode){
+      flash = null;
+      view = {screen:'adminDash', tab:'students'};
+      render();
+    } else {
+      flash = {type:'err', text:'Incorrect passcode.'};
+      render();
+    }
+  };
+  panel.appendChild(btn);
+  c.appendChild(panel);
+  return c;
+}
+
+/* ---------------- ADMIN DASHBOARD ---------------- */
+function ScreenAdminDash(){
+  const c = el(`<div></div>`);
+  const tabs = el(`<div class="tabs"></div>`);
+  const tabDefs = [
+    ['students','Students'],['courses','Courses'],['results','Enter Results'],['reports','All Results'],['settings','Settings']
+  ];
+  tabDefs.forEach(([key,label])=>{
+    const b = el(`<button class="tab-btn ${view.tab===key?'active':''}">${esc(label)}</button>`);
+    b.onclick = ()=>{ view={...view, tab:key}; flash=null; render(); };
+    tabs.appendChild(b);
+  });
+  c.appendChild(tabs);
+  c.appendChild(FlashBox());
+
+  switch(view.tab){
+    case 'students': c.appendChild(TabStudents()); break;
+    case 'courses': c.appendChild(TabCourses()); break;
+    case 'results': c.appendChild(TabResults()); break;
+    case 'reports': c.appendChild(TabReports()); break;
+    case 'settings': c.appendChild(TabSettings()); break;
+    default: c.appendChild(TabStudents());
+  }
+  return c;
+}
+
+/* --- Students tab --- */
+function TabStudents(){
+  const c = el(`<div></div>`);
+  const panel = el(`
+    <div class="panel">
+      <div class="panel-head"><h2>Add student</h2></div>
+    </div>
+  `);
+  const row1 = el(`<div class="field-row"></div>`);
+  row1.appendChild(el(`<div class="field"><label>Full Name</label><input type="text" id="stuName" placeholder="e.g. Musa Ibrahim"></div>`));
+  row1.appendChild(el(`<div class="field"><label>Registration No.</label><input type="text" id="stuReg" placeholder="e.g. BSTC/CMP/24/001"></div>`));
+  panel.appendChild(row1);
+  const row2 = el(`<div class="field-row"></div>`);
+  const deptSel = el(`<div class="field"><label>Department</label><select id="stuDept">${DB.meta.departments.map(d=>`<option>${esc(d)}</option>`).join('')}</select></div>`);
+  const lvlSel = el(`<div class="field"><label>Level</label><select id="stuLevel">${DB.meta.levels.map(l=>`<option>${esc(l)}</option>`).join('')}</select></div>`);
+  row2.appendChild(deptSel); row2.appendChild(lvlSel);
+  panel.appendChild(row2);
+  const addBtn = el(`<button class="btn btn-primary">Add student</button>`);
+  addBtn.onclick = async ()=>{
+    const name = document.getElementById('stuName').value.trim();
+    const regNo = document.getElementById('stuReg').value.trim();
+    const department = document.getElementById('stuDept').value;
+    const level = document.getElementById('stuLevel').value;
+    if(!name || !regNo){ flash={type:'err',text:'Name and registration number are required.'}; render(); return; }
+    if(DB.students.some(s=>s.regNo.toLowerCase()===regNo.toLowerCase())){
+      flash={type:'err',text:'A student with that registration number already exists.'}; render(); return;
+    }
+    DB.students.push({id:uid('stu'), name, regNo, department, level});
+    await saveDB();
+    flash={type:'ok', text:`${name} added.`};
+    render();
+  };
+  panel.appendChild(addBtn);
+  c.appendChild(panel);
+
+  const listPanel = el(`<div class="panel"><div class="panel-head"><h2>All students (${DB.students.length})</h2></div></div>`);
+  if(DB.students.length===0){
+    listPanel.appendChild(el(`<div class="empty-note">No students yet — add the first one above.</div>`));
+  } else {
+    const tw = el(`<div class="table-wrap"></div>`);
+    const table = el(`
+      <table>
+        <thead><tr><th>Name</th><th>Reg No.</th><th>Dept.</th><th>Level</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    `);
+    const tbody = table.querySelector('tbody');
+    DB.students.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(s=>{
+      const tr = el(`
+        <tr>
+          <td>${esc(s.name)}</td>
+          <td class="mono">${esc(s.regNo)}</td>
+          <td>${deptPill(s.department)}</td>
+          <td>${esc(s.level)}</td>
+          <td></td>
+        </tr>
+      `);
+      const delBtn = el(`<button class="btn-danger">Remove</button>`);
+      delBtn.onclick = async ()=>{
+        DB.students = DB.students.filter(x=>x.id!==s.id);
+        DB.results = DB.results.filter(r=>r.studentId!==s.id);
+        await saveDB();
+        flash={type:'ok', text:`${s.name} removed.`};
+        render();
+      };
+      tr.lastElementChild.appendChild(delBtn);
+      tbody.appendChild(tr);
+    });
+    tw.appendChild(table);
+    listPanel.appendChild(tw);
+  }
+  c.appendChild(listPanel);
+  return c;
+}
+
+/* --- Courses tab --- */
+function TabCourses(){
+  const c = el(`<div></div>`);
+  DB.meta.departments.forEach(dept=>{
+    const panel = el(`
+      <div class="panel">
+        <div class="panel-head"><h2>${esc(dept)} Department courses</h2></div>
+      </div>
+    `);
+    const tw = el(`<div class="table-wrap"></div>`);
+    const table = el(`<table><thead><tr><th>Course</th><th>Has practical</th><th></th></tr></thead><tbody></tbody></table>`);
+    const tbody = table.querySelector('tbody');
+    DB.courses[dept].forEach(course=>{
+      const tr = el(`
+        <tr>
+          <td>${esc(course.name)}</td>
+          <td>${course.practical?'Yes':'No'}</td>
+          <td></td>
+        </tr>
+      `);
+      const delBtn = el(`<button class="btn-danger">Remove</button>`);
+      delBtn.onclick = async ()=>{
+        DB.courses[dept] = DB.courses[dept].filter(x=>x.id!==course.id);
+        await saveDB();
+        flash={type:'ok', text:`${course.name} removed from ${dept}.`};
+        render();
+      };
+      tr.lastElementChild.appendChild(delBtn);
+      tbody.appendChild(tr);
+    });
+    tw.appendChild(table);
+    panel.appendChild(tw);
+
+    const addRow = el(`<div class="field-row" style="margin-top:16px; align-items:end;"></div>`);
+    const nameField = el(`<div class="field"><label>New course name</label><input type="text" placeholder="e.g. Technical Drawing"></div>`);
+    const pracField = el(`
+      <div class="field">
+        <label>Practical?</label>
+        <select><option value="no">No — single score</option><option value="yes">Yes — theory + practical</option></select>
+      </div>
+    `);
+    addRow.appendChild(nameField); addRow.appendChild(pracField);
+    panel.appendChild(addRow);
+    const addBtn = el(`<button class="btn btn-ghost btn-sm">Add course to ${esc(dept)}</button>`);
+    addBtn.onclick = async ()=>{
+      const nameInput = nameField.querySelector('input');
+      const name = nameInput.value.trim();
+      const practical = pracField.querySelector('select').value === 'yes';
+      if(!name){ flash={type:'err',text:'Enter a course name.'}; render(); return; }
+      DB.courses[dept].push({id:uid('c'), name, practical});
+      await saveDB();
+      flash={type:'ok', text:`${name} added to ${dept}.`};
+      render();
+    };
+    panel.appendChild(addBtn);
+    c.appendChild(panel);
+  });
+  return c;
+}
+
+/* --- Results entry tab --- */
+function TabResults(){
+  const c = el(`<div></div>`);
+  const panel = el(`<div class="panel"><div class="panel-head"><h2>Enter / edit result</h2></div></div>`);
+
+  if(DB.students.length===0){
+    panel.appendChild(el(`<div class="empty-note">Add students first, from the Students tab.</div>`));
+    c.appendChild(panel);
+    return c;
+  }
+
+  const row1 = el(`<div class="field-row"></div>`);
+  const studentSel = el(`
+    <div class="field">
+      <label>Student</label>
+      <select id="resStudent">
+        ${DB.students.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(s=>`<option value="${s.id}">${esc(s.name)} — ${esc(s.regNo)}</option>`).join('')}
+      </select>
+    </div>
+  `);
+  const termSel = el(`
+    <div class="field">
+      <label>Term</label>
+      <select id="resTerm">${DB.meta.terms.map(t=>`<option>${esc(t)}</option>`).join('')}</select>
+    </div>
+  `);
+  row1.appendChild(studentSel); row1.appendChild(termSel);
+  panel.appendChild(row1);
+
+  const row2 = el(`<div class="field-row"></div>`);
+  row2.appendChild(el(`<div class="field"><label>Session</label><input type="text" id="resSession" placeholder="e.g. 2025/2026"></div>`));
+  panel.appendChild(row2);
+
+  const scoresHost = el(`<div id="scoresHost"></div>`);
+  panel.appendChild(scoresHost);
+
+  function renderScoreFields(){
+    scoresHost.innerHTML = '';
+    const studentId = studentSel.querySelector('select') ? '' : document.getElementById('resStudent').value;
+    const student = DB.students.find(s=>s.id===document.getElementById('resStudent').value);
+    if(!student) return;
+    const session = document.getElementById('resSession').value.trim();
+    const term = document.getElementById('resTerm').value;
+    const existing = session ? DB.results.find(r=>r.studentId===student.id && r.session===session && r.term===term) : null;
+
+    const courses = DB.courses[student.department] || [];
+    const heading = el(`<div class="hint" style="margin:14px 0 4px;">${esc(student.department)} department courses — enter scores below (out of 100).</div>`);
+    scoresHost.appendChild(heading);
+    courses.forEach(course=>{
+      const sc = (existing && existing.scores && existing.scores[course.id]) || {};
+      const rowEl = el(`<div class="course-input-row"></div>`);
+      rowEl.appendChild(el(`<div class="cname">${esc(course.name)}${course.practical?'<span class="practical-tag">PR</span>':''}</div>`));
+      if(course.practical){
+        const t = el(`<input type="number" min="0" max="70" placeholder="Theory" data-course="${course.id}" data-field="theory">`);
+        t.value = sc.theory ?? '';
+        const p = el(`<input type="number" min="0" max="30" placeholder="Prac." data-course="${course.id}" data-field="practical">`);
+        p.value = sc.practical ?? '';
+        rowEl.appendChild(t); rowEl.appendChild(p);
+      } else {
+        const s = el(`<input type="number" min="0" max="100" placeholder="Score" data-course="${course.id}" data-field="score">`);
+        s.value = sc.score ?? '';
+        rowEl.appendChild(s);
+      }
+      scoresHost.appendChild(rowEl);
+    });
+  }
+
+  studentSel.querySelector('select').onchange = renderScoreFields;
+  termSel.querySelector('select').onchange = renderScoreFields;
+  row2.querySelector('input').oninput = renderScoreFields;
+  renderScoreFields();
+
+  const saveBtn = el(`<button class="btn btn-primary" style="margin-top:16px;">Save result</button>`);
+  saveBtn.onclick = async ()=>{
+    const student = DB.students.find(s=>s.id===document.getElementById('resStudent').value);
+    const term = document.getElementById('resTerm').value;
+    const session = document.getElementById('resSession').value.trim();
+    if(!session){ flash={type:'err',text:'Enter a session (e.g. 2025/2026).'}; render(); return; }
+    const scores = {};
+    scoresHost.querySelectorAll('input').forEach(inp=>{
+      const cid = inp.dataset.course, field = inp.dataset.field;
+      if(!scores[cid]) scores[cid] = {};
+      scores[cid][field] = inp.value === '' ? undefined : Number(inp.value);
+    });
+    let result = DB.results.find(r=>r.studentId===student.id && r.session===session && r.term===term);
+    if(result){
+      result.scores = scores;
+    } else {
+      DB.results.push({studentId:student.id, session, term, scores});
+    }
+    await saveDB();
+    flash={type:'ok', text:`Result saved for ${student.name} — ${term}, ${session}.`};
+    render();
+  };
+  panel.appendChild(saveBtn);
+  c.appendChild(panel);
+  return c;
+}
+
+/* --- Reports tab --- */
+function TabReports(){
+  const c = el(`<div></div>`);
+  const panel = el(`<div class="panel"><div class="panel-head"><h2>All saved results (${DB.results.length})</h2></div></div>`);
+  if(DB.results.length===0){
+    panel.appendChild(el(`<div class="empty-note">No results entered yet.</div>`));
+    c.appendChild(panel);
+    return c;
+  }
+  const tw = el(`<div class="table-wrap"></div>`);
+  const table = el(`
+    <table>
+      <thead><tr><th>Student</th><th>Dept.</th><th>Session</th><th>Term</th><th>Avg %</th><th>Grade</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  `);
+  const tbody = table.querySelector('tbody');
+  DB.results.slice().sort((a,b)=> (a.session+a.term).localeCompare(b.session+b.term)).forEach(r=>{
+    const student = DB.students.find(s=>s.id===r.studentId);
+    if(!student) return;
+    const {avg, overall} = computeResultRow(student, r);
+    const tr = el(`
+      <tr>
+        <td>${esc(student.name)}</td>
+        <td>${deptPill(student.department)}</td>
+        <td>${esc(r.session)}</td>
+        <td>${esc(r.term)}</td>
+        <td class="mono">${avg.toFixed(1)}</td>
+        <td class="grade-${overall.letter}">${overall.letter}</td>
+        <td></td>
+      </tr>
+    `);
+    const viewBtn = el(`<button class="btn-ghost btn-sm">View slip</button>`);
+    viewBtn.onclick = ()=>{ view={screen:'studentSlip', studentId:student.id, session:r.session, term:r.term}; render(); };
+    const delBtn = el(`<button class="btn-danger" style="margin-left:6px;">Delete</button>`);
+    delBtn.onclick = async ()=>{
+      DB.results = DB.results.filter(x=>!(x.studentId===r.studentId && x.session===r.session && x.term===r.term));
+      await saveDB();
+      flash={type:'ok', text:'Result deleted.'};
+      render();
+    };
+    const cell = tr.lastElementChild;
+    cell.appendChild(viewBtn); cell.appendChild(delBtn);
+    tbody.appendChild(tr);
+  });
+  tw.appendChild(table);
+  panel.appendChild(tw);
+  c.appendChild(panel);
+  return c;
+}
+
+/* --- Settings tab --- */
+function TabSettings(){
+  const c = el(`<div></div>`);
+  const panel = el(`<div class="panel" style="max-width:420px;"><div class="panel-head"><h2>Change admin passcode</h2></div></div>`);
+  panel.appendChild(el(`<div class="field"><label>New passcode</label><input type="password" id="newPass" placeholder="Enter new passcode"></div>`));
+  const btn = el(`<button class="btn btn-primary">Update passcode</button>`);
+  btn.onclick = async ()=>{
+    const val = document.getElementById('newPass').value;
+    if(!val || val.length<4){ flash={type:'err', text:'Passcode should be at least 4 characters.'}; render(); return; }
+    DB.admin.passcode = val;
+    await saveDB();
+    flash={type:'ok', text:'Passcode updated.'};
+    render();
+  };
+  panel.appendChild(btn);
+  c.appendChild(panel);
+
+  const note = el(`<div class="panel"><div class="panel-head"><h2>About this data</h2></div><p style="font-size:13px; color:var(--ink-soft); line-height:1.6;">All records (students, courses, results) are stored centrally and shared across everyone who opens this portal — it works like the school's shared result register, not a personal notebook.</p></div>`);
+  c.appendChild(note);
+  return c;
+}
+
+/* ---------------- boot ---------------- */
+(async function boot(){
+  render();
+  await loadDB();
+  render();
+})();
+</script>
+</body>
+</html>
